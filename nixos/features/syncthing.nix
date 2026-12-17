@@ -10,7 +10,7 @@
 			enable = true;
 			user = "charl";
 			dataDir = "/home/charl";
-			configDir = "/home/charl/.config/syncthing";
+			configDir = "/home/charl/.syncthing";
 			openDefaultPorts = true;
 			settings = {
 				gui = {

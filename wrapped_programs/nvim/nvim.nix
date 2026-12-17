@@ -4,7 +4,7 @@
 		options = {
 			dynamicMode = lib.mkOption {
 				type = lib.types.bool;
-				default = true;
+				default = false;
 			};
 
 			initLua = lib.mkOption {

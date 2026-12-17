@@ -6,11 +6,8 @@
 			self.nixosModules.desktop
 			self.nixosModules.sops
 			self.nixosModules.ssh
+			inputs.luciole.nixosModules.default
 		];
-
-		boot.loader.grub.enable = true;
-		boot.loader.grub.device = "/dev/sda";
-		boot.loader.grub.useOSProber = true;
 
 		networking = {
 			hostName = "nixos";
@@ -20,20 +17,21 @@
 		time.timeZone = "Africa/Johannesburg";
 		i18n.defaultLocale = "en_ZA.UTF-8";
 
-		services.displayManager.sddm = {
-			enable = true;
-			wayland.enable = true;
-			theme = "sddm-astronaut";
-		};
+		boot.loader.systemd-boot.enable = true;
+		boot.loader.efi.canTouchEfiVariables = true;
 
-		services.xserver.enable = true;
-		services.xserver.videoDrivers = [ "amdgpu" ];
+		services.displayManager.ly.enable = true;
+		services.displayManager.ly.settings.tty = 2;
+
 		boot.initrd.kernelModules = [ "amdgpu" ];
 
 		hardware.graphics.enable = true;
 		hardware.graphics.enable32Bit = true;
 
-		virtualisation.virtualbox.guest.enable = true;
+		hardware.bluetooth.enable = true;
+
+		services.upower.enable = true;
+		services.power-profiles-daemon.enable = true;
 
 		services.pulseaudio.enable = false;
 		security.rtkit.enable = true;
@@ -55,6 +53,8 @@
 		};
 
 		programs.firefox.enable = true;
+		programs.luciole.enable = true;
+		services.gvfs.enable = true;
 
 		xdg.portal = {
 			enable = true;
@@ -70,7 +70,6 @@
 			git
 			wget
 			xdg-desktop-portal-gtk			
-			sddm-astronaut
 			sops
 		];
 

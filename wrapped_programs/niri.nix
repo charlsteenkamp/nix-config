@@ -1,14 +1,57 @@
-{ self, inputs, ... }: {
+{ self, inputs, pkgs, ... }: {
 
 	flake.wrappersModules.niri = { config, lib, pkgs, ... }: {
 		settings = let
-			noctaliaExe = lib.getExe self.packages.${pkgs.stdenv.hostPlatform.system}.noctalia-shell;
+			noctaliaExe = lib.getExe self.packages.${pkgs.stdenv.hostPlatform.system}.noctalia;
+
+			toggleOskScript = pkgs.writeShellApplication {
+				name = "toggle-osk";
+				runtimeInputs = [ pkgs.wvkbd ];
+				text = ''
+					if pgrep "wvkbd" > /dev/null; then
+						pkill "wvkbd"
+					else
+						"${lib.getExe pkgs.wvkbd}" -L 260 --alpha 180
+					fi
+				'';
+			};
 		in {
 			spawn-at-startup = [
 				"${noctaliaExe}"
 			];
 
 			xwayland-satellite.path = lib.getExe pkgs.xwayland-satellite;
+
+			gestures = {
+				show-touch-points = "gestures";
+
+				touchscreen-swipe = {
+					fingers = 3;
+
+					tap.maximize-column = {};
+					tap-more.spawn-sh = "${noctaliaExe} msg panel-toggle launcher";
+
+					swipe-more-down.close-window = {};
+					swipe-more-up.fullscreen-window = {};
+
+					swipe-more-left.set-column-width = "-5%";
+					swipe-more-right.set-column-width = "+5%";
+
+					hold = {
+						left.move-column-left = {};
+						right.move-column-right = {};
+						up.move-window-to-workspace-up = {};
+						down.move-window-to-workspace-down = {};
+					};
+				};
+
+				touchscreen-edge-swipe = {
+					top.toggle-overview = {};
+					left.consume-window-into-column = {};
+					right.expel-window-from-column = {};
+					bottom.spawn-sh = "${lib.getExe toggleOskScript}";
+				};
+			};
 
 			input = {
 				keyboard = {
@@ -23,12 +66,6 @@
 					map-to-output = "eDP-1";										
 				};
 			};
-
-			extraConfig = ''
-				gestures {
-					debug-log
-				}
-			'';
 			
 			layout = {
 				gaps = 6;
@@ -82,9 +119,17 @@
 			binds = {
 				#"Mod+TabletStylusButton1".close-window = {};
 				#"Mod+TabletStylusButton2".toggle-window-floating = {};
+				"TabletStylusButton1".toggle-overview = {};
 
-				"Super+Space".spawn-sh = "${noctaliaExe} ipc call launcher toggle";
+				"Super+Space".spawn-sh = "${noctaliaExe} msg panel-toggle launcher";
 				"Super+Return".spawn-sh = "alacritty";
+
+				"Alt+Tab".spawn-sh = "${noctaliaExe} msg window-switcher hold";
+				"Alt+Shift+Tab".spawn-sh = "${noctaliaExe} msg window-switcher hold reverse";
+
+				"XF86AudioRaiseVolume".spawn-sh = "${noctaliaExe} msg volume-up";
+
+				"Super+T".spawn-sh = "niri msg action toggle-window-rule-opacity";
 
 				"Super+Q".close-window = {};
 				"Super+F".maximize-column = {};
@@ -134,12 +179,8 @@
 				"Mod+WheelScrollUp".focus-column-right = {};
 				"Mod+Shift+WheelScrollDown".focus-workspace-down = {};
 				"Mod+Shift+WheelScrollUp".focus-workspace-up = {};
-
-				#"Mod+W".spawn-sh = "wpaperctl next";
-				#"Mod+Shift+W".spawn-sh = "wpaperctl previous";
 			};
 		};
-	
 	};
 
 	perSystem = { pkgs, lib, self', ... }: let
@@ -162,7 +203,6 @@
 	in {
 		packages.niri = inputs.wrapper-modules.wrappers.niri.wrap {
 			pkgs = pkgs // { niri = niri-tablet-pkg; };
-			v2-settings = true;
 
 			imports = [ self.wrappersModules.niri ];
 		};

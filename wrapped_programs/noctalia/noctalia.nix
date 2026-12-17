@@ -1,9 +1,9 @@
 { self, inputs, ... }: {
 
 	perSystem = { pkgs, ... }: {
-		packages.noctalia-shell = inputs.wrapper-modules.wrappers.noctalia-shell.wrap {
+		packages.noctalia = inputs.wrapper-modules.wrappers.noctalia.wrap {
 			inherit pkgs;
-			settings = (builtins.fromJSON (builtins.readFile ./noctalia.json));
+			settings = (builtins.fromTOML (builtins.readFile ./noctalia-config.toml));
 		};
 	};
 

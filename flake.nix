@@ -10,6 +10,11 @@
     wrapper-modules.url = "github:BirdeeHub/nix-wrapper-modules";
 		niri-flake.url = "github:sodiboo/niri-flake";
 
+		disko.url = "github:nix-community/disko";
+		disko.inputs.nixpkgs.follows = "nixpkgs";
+
+		preservation.url = "github:nix-community/preservation";
+
 		sops-nix = {
 			url = "github:mic92/sops-nix";
 			inputs.nixpkgs.follows = "nixpkgs";
@@ -19,6 +24,8 @@
 			url = "git+ssh://git@github.com/charlsteenkamp/nix-secrets.git";
 			flake = false;
 		};
+
+		luciole.url = "github:noctalia-dev/luciole";
   };
 
   outputs = inputs: let

@@ -8,17 +8,15 @@
 		];
 
 		environment.systemPackages = [
-			#selfpkgs.quickshell
 			selfpkgs.alacritty
 			selfpkgs.nvim
-			selfpkgs.noctalia-shell
-			#selfpkgs.wpaperd
-			#selfpkgs.serpantinum
+			selfpkgs.noctalia
 
 			pkgs.adwaita-icon-theme
 
-			#inputs.serpantium.packages.${pkgs.stdenv.hostPlatform.system}.default
-			#inputs.serpantium.packages.${pkgs.stdenv.hostPlatform.system}.ski
+			pkgs.xournalpp
+			pkgs.obsidian
+			pkgs.papers
 		];
 
 		programs.niri = {
