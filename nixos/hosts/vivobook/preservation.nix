@@ -38,6 +38,7 @@
 
 				users.charl = {
 					directories = [
+						".cache/nix"
 						".ssh"
 						".mozilla"
 						".config/mozilla/firefox"

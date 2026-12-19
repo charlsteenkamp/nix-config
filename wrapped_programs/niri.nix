@@ -61,6 +61,13 @@
 					matches = [ { namespace = "^noctalia-backdrop"; } ];
 					place-within-backdrop = true;
 				}
+				{
+					matches = [ { namespace = "^wvkbd$"; } ];
+					background-effect = {
+						blur = true;
+						xray = false;
+					};
+				}
 			];
 			
 			layout = {
