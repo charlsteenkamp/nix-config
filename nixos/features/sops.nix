@@ -7,6 +7,8 @@
 			inputs.sops-nix.nixosModules.sops
 		];
 
+		environment.systemPackages = [ pkgs.sops ];
+
 		sops = {
 			defaultSopsFile = "${secretsPath}/secrets.yaml";
 			validateSopsFiles = false;

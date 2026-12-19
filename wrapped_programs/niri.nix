@@ -3,18 +3,7 @@
 	flake.wrappersModules.niri = { config, lib, pkgs, ... }: {
 		settings = let
 			noctaliaExe = lib.getExe self.packages.${pkgs.stdenv.hostPlatform.system}.noctalia;
-
-			toggleOskScript = pkgs.writeShellApplication {
-				name = "toggle-osk";
-				runtimeInputs = [ pkgs.wvkbd ];
-				text = ''
-					if pgrep "wvkbd" > /dev/null; then
-						pkill "wvkbd"
-					else
-						"${lib.getExe pkgs.wvkbd}" -L 260 --alpha 180
-					fi
-				'';
-			};
+			toggleOSKExe = lib.getExe self.packages.${pkgs.stdenv.hostPlatform.system}.toggleOSK;
 		in {
 			spawn-at-startup = [
 				"${noctaliaExe}"
@@ -47,9 +36,9 @@
 
 				touchscreen-edge-swipe = {
 					top.toggle-overview = {};
-					left.consume-window-into-column = {};
-					right.expel-window-from-column = {};
-					bottom.spawn-sh = "${lib.getExe toggleOskScript}";
+					left.focus-column-left = {};
+					right.focus-column-right = {};
+					bottom.spawn-sh = "${toggleOSKExe} toggle";
 				};
 			};
 
@@ -66,6 +55,13 @@
 					map-to-output = "eDP-1";										
 				};
 			};
+
+			layer-rules = [
+				{
+					matches = [ { namespace = "^noctalia-backdrop"; } ];
+					place-within-backdrop = true;
+				}
+			];
 			
 			layout = {
 				gaps = 6;
@@ -102,9 +98,8 @@
 			prefer-no-csd = true;
 
 			workspaces = let
-				settings = { layout.gaps = 5; };
+				settings = { layout.gaps = 6; };
 			in {
-				"w0" = settings;
 				"w1" = settings;
 				"w2" = settings;
 				"w3" = settings;
@@ -117,10 +112,6 @@
 			};
 
 			binds = {
-				#"Mod+TabletStylusButton1".close-window = {};
-				#"Mod+TabletStylusButton2".toggle-window-floating = {};
-				"TabletStylusButton1".toggle-overview = {};
-
 				"Super+Space".spawn-sh = "${noctaliaExe} msg panel-toggle launcher";
 				"Super+Return".spawn-sh = "alacritty";
 
@@ -128,6 +119,11 @@
 				"Alt+Shift+Tab".spawn-sh = "${noctaliaExe} msg window-switcher hold reverse";
 
 				"XF86AudioRaiseVolume".spawn-sh = "${noctaliaExe} msg volume-up";
+				"XF86AudioLowerVolume".spawn-sh = "${noctaliaExe} msg volume-down";
+				"XF86AudioMute".spawn-sh = "${noctaliaExe} msg volume-mute";
+
+				"XF86MonBrightnessDown".spawn-sh = "${noctaliaExe} msg brightness-down";
+				"XF86MonBrightnessUp".spawn-sh = "${noctaliaExe} msg brightness-up";
 
 				"Super+T".spawn-sh = "niri msg action toggle-window-rule-opacity";
 

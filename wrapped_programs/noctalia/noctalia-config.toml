@@ -38,6 +38,9 @@ volumeFeedbackSoundFile = ""
 volumeOverdrive = false
 volumeStep = 5
 
+[backdrop]
+enabled = true
+
 [bar]
 autoHideDelay = 500
 autoShowDelay = 150
@@ -75,8 +78,8 @@ useSeparateOpacity = false
 widgetSpacing = 6
 
     [bar.widgets]
-    center = [ "clock", "group:g1", "clipboard", "color_picker", "screenshot", "audio_visualizer" ]
-    end = [ "volume", "bluetooth", "network", "battery", "control-center" ]
+    center = [ "clock", "group:g1", "clipboard", "color_picker", "screenshot", "bar_3", "audio_visualizer" ]
+    end = [ "volume", "bluetooth", "network", "bar_2", "bar", "battery", "control-center" ]
     margin_ends = 0
     start = [ "sysmon", "workspaces", "taskbar" ]
 
@@ -304,6 +307,29 @@ overviewEnabled = true
     name = "Virtual-1"
     widgets = []
 
+[desktop_widgets]
+schema_version = 2
+widget_order = [ "desktop-widget-0000000000000001" ]
+
+    [desktop_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [desktop_widgets.widget.desktop-widget-0000000000000001]
+    box_height = 0.0
+    box_width = 0.0
+    cx = 823.0
+    cy = 514.5
+    output = "eDP-1"
+    placement_height = 1029.0
+    placement_width = 1646.0
+    rotation = 0.0
+    type = "fancy_audio_visualizer"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000001.settings]
+        background = false
+
 [dock]
 animationSpeed = 1
 auto_hide = true
@@ -313,7 +339,7 @@ colorizeIcons = false
 deadOpacity = 0.6
 displayMode = "auto_hide"
 dockType = "floating"
-enabled = true
+enabled = false
 floatingRatio = 1
 groupApps = false
 groupClickAction = "cycle"
@@ -435,12 +461,41 @@ weatherTaliaMascotAlways = false
 [lockscreen_widgets]
 enabled = false
 schema_version = 2
-widget_order = [ "lockscreen-login-box@eDP-1" ]
+widget_order = [ "lockscreen-login-box@eDP-1", "lockscreen-login-box@HDMI-A-1" ]
 
     [lockscreen_widgets.grid]
     cell_size = 16
     major_interval = 4
     visible = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 959.9999389648438
+    cy = 898.0000610351562
+    output = "HDMI-A-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
 
     [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
     box_height = 196.0
@@ -534,8 +589,12 @@ location = "top_right"
 monitors = []
 overlayLayer = true
 
+[plugin_settings."rylos/syncthing"]
+config_path = "/home/charl/.syncthing/config.xml"
+
 [plugins]
 autoUpdate = false
+enabled = [ "raycursive/niri-displays", "rylos/syncthing", "yuuto/calculator" ]
 notifyUpdates = true
 
 [sessionMenu]
@@ -649,7 +708,7 @@ wallpaper_scheme = "vibrant"
 
     [theme.templates]
     builtin_ids = [ "alacritty", "btop", "gtk3", "gtk4", "luciole", "qt" ]
-    community_ids = [ "neovim", "obsidian" ]
+    community_ids = [ "spotifast", "pywalfox", "neovim", "obsidian" ]
 
 [ui]
 boxBorderEnabled = false
@@ -707,13 +766,26 @@ wallhavenSorting = "relevance"
 wallpaperChangeMode = "random"
 
     [wallpaper.default]
-    path = "/home/charl/Sync/Wallpapers/no-mans-sky-moon-to-2880x1800.jpg"
+    path = "/home/charl/Sync/Wallpapers/no-mans-sky-2020-ko-2880x1800.jpg"
 
     [wallpaper.last]
-    path = "/home/charl/Sync/Wallpapers/no-mans-sky-moon-to-2880x1800.jpg"
+    path = "/home/charl/Sync/Wallpapers/no-mans-sky-2020-ko-2880x1800.jpg"
+
+    [wallpaper.monitors.HDMI-A-1]
+    path = "/home/charl/Sync/Wallpapers/no-mans-sky-2020-ko-2880x1800.jpg"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/charl/Sync/Wallpapers/no-mans-sky-moon-to-2880x1800.jpg"
+    path = "/home/charl/Sync/Wallpapers/no-mans-sky-2020-ko-2880x1800.jpg"
+
+[widget.bar]
+type = "rylos/syncthing:bar"
+
+[widget.bar_2]
+show_resolution = false
+type = "raycursive/niri-displays:bar"
+
+[widget.bar_3]
+type = "yuuto/calculator:bar"
 
 [widget.network]
 show_label = false

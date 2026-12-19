@@ -44,6 +44,10 @@
 						".nixos-config"
 						".syncthing"
 						".config/xournalpp"
+						".local/state/noctalia"
+						".config/spotifast"
+						".local/state/spotifast"
+						".local/share/keyrings"
 						".obsidian"
 						"Sync"
 					];

@@ -20,8 +20,18 @@
 		boot.loader.systemd-boot.enable = true;
 		boot.loader.efi.canTouchEfiVariables = true;
 
-		services.displayManager.ly.enable = true;
-		services.displayManager.ly.settings.tty = 2;
+		services.displayManager.ly = {
+			enable = true;
+			x11Support = false;
+
+			settings = {
+				tty = 2;
+				animate = true;
+				animation = "matrix";
+				bigclock = "en";
+				clock = "%c";
+			};
+		};
 
 		boot.initrd.kernelModules = [ "amdgpu" ];
 
@@ -29,6 +39,8 @@
 		hardware.graphics.enable32Bit = true;
 
 		hardware.bluetooth.enable = true;
+
+		boot.kernelPackages = pkgs.linuxPackages_latest;
 
 		services.upower.enable = true;
 		services.power-profiles-daemon.enable = true;
@@ -48,7 +60,6 @@
 		users.users."charl" = {
 			isNormalUser = true;
 			hashedPasswordFile = config.sops.secrets.charl-password.path;
-			description = "Charl";
 			extraGroups = [ "networkmanager" "wheel" ];
 		};
 
@@ -70,7 +81,6 @@
 			git
 			wget
 			xdg-desktop-portal-gtk			
-			sops
 		];
 
 		programs.git = {

@@ -26,6 +26,11 @@
 		};
 
 		luciole.url = "github:noctalia-dev/luciole";
+
+		spotifast = {
+			url = "github:crmne/spotifast";
+			inputs.nixpkgs.follows = "nixpkgs";
+		};
   };
 
   outputs = inputs: let
